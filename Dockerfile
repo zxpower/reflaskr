@@ -1,4 +1,4 @@
-FROM python:3.11-slim-bookworm
+FROM python:3.15-slim-trixie
 
 RUN mkdir /app; chown -R 1000:1000 /app;
 WORKDIR /app
