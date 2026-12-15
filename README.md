@@ -20,13 +20,21 @@ _by [digiBlink](https://digiblink.eu/)_
 
 4.  Run the app!
 
-    `python app.py` or `python3 app.py`
+    `REFLASKR_PASSWORD=<your password> python3 app.py`
 
-5.  Open [http://localhost:5000/](http://localhost:5000/) in your browser to test the site. Use `admin` as username and `default` as password to login to system.
+5.  Open [http://localhost:5000/](http://localhost:5000/) in your browser to test the site. Log in as `admin` with the password you set.
 	
 To run the app correctly you will require following Python prerequisites installed:
 *  [`flask`](http://flask.pocoo.org/) (and all it's prerequisites)
 *  [`sqlite`](http://sqlite.org/) and it's [bindings](http://wiki.python.org/moin/SQLite)
+
+## Configuration
+
+Settings are read from environment variables:
+
+*  `REFLASKR_PASSWORD` - login password. Login is disabled if it is not set.
+*  `REFLASKR_USERNAME` - login username, `admin` by default.
+*  `REFLASKR_SECRET_KEY` - key used to sign session cookies. If it is not set, a random key is generated on every start and everyone is logged out on restart.
 
 ## Building and running Docker image
 
@@ -36,7 +44,7 @@ To run the app correctly you will require following Python prerequisites install
 
 2.  Next you need to run your newly built container using:
 
-    `docker run --name reflaskr -d -p 8080:8080 reflaskr:latest`
+    `docker run --name reflaskr -d -p 8080:8080 -e REFLASKR_PASSWORD=<your password> reflaskr:latest`
 
 3.  Now you're able to access `reflaskr` by opening [http://localhost:8080/](http://localhost:8080/).
 
