@@ -63,8 +63,17 @@ def add_entry():
 def edit_entry(articleid):
     if not session.get('logged_in'):
         abort(401)
-    entry = query_db('select * from entries where id = ?', [articleid], one=True) 
-    return render_template('show_entries.html', entries=entry)
+    row = query_db('select id, title, text from entries where id = ?', [articleid], one=True)
+    if row is None:
+        abort(404)
+    if request.method == 'POST':
+        g.db.execute('update entries set title = ?, text = ? where id = ?',
+            [request.form['title'], request.form['text'], articleid])
+        g.db.commit()
+        flash('Entry was successfully updated')
+        return redirect(url_for('show_entries'))
+    entry = dict(id=row[0], title=row[1], text=row[2])
+    return render_template('edit_entry.html', entry=entry)
 
 @app.route('/delete/<int:articleid>', methods=['GET', 'POST'])
 def delete_entry(articleid):
@@ -78,14 +87,16 @@ def delete_entry(articleid):
 def login():
     error = None
     if request.method == 'POST':
-        if request.form['username'] != app.config['USERNAME']:
+        if not app.config['PASSWORD']:
+            error = 'Login is disabled, REFLASKR_PASSWORD is not set'
+        elif request.form['username'] != app.config['USERNAME']:
             error = 'Invalid username'
         elif request.form['password'] != app.config['PASSWORD']:
             error = 'Invalid password'
-    else:
-        session['logged_in'] = True
-        flash('You were logged in')
-        return redirect(url_for('show_entries'))
+        else:
+            session['logged_in'] = True
+            flash('You were logged in')
+            return redirect(url_for('show_entries'))
     return render_template('login.html', error=error)
 
 @app.route('/logout')

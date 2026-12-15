@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block body %}
+  <h2>Edit entry</h2>
+  <form action="{{ url_for('edit_entry', articleid=entry.id) }}" method=post class=add-entry>
+    <dl>
+      <dt>Title:
+      <dd><input type=text size=30 name=title value="{{ entry.title }}">
+      <dt>Text:
+      <dd><textarea name=text rows=5 cols=40>{{ entry.text }}</textarea>
+      <dd><input type=submit value=Save>
+    </dl>
+  </form>
+{% endblock %}
